@@ -117,7 +117,7 @@ const ConsultationForm = () => {
     setErrors(prev => ({ ...prev, [name]: error }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     // Validate form before submission
@@ -128,13 +128,26 @@ const ConsultationForm = () => {
     setStatus('submitting');
 
     try {
+      // First, send consultation details via email to the configured address
+      const response = await fetch('/api/consultation', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to submit consultation details');
+      }
+
       // Build Paga checkout URL with user email and phone
       const checkoutUrl = buildPagaCheckoutUrl(formData.email, formData.phone);
       
       // Redirect to Paga checkout
       window.location.href = checkoutUrl;
     } catch (error) {
-      console.error('Error building checkout URL:', error);
+      console.error('Error submitting consultation form:', error);
       setStatus('error');
     }
   };
