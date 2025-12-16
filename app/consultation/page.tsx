@@ -56,8 +56,8 @@ export default function ConsultationPage() {
                 Consultation Details
               </h2>
               <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-6 sm:mb-8">
-                Please fill out the form below with your project information. After submission, 
-                you&apos;ll be redirected to complete payment and schedule your consultation.
+                Please fill out the form below with your project information. 
+                
               </p>
               
               {/* Consultation Form */}
@@ -72,11 +72,11 @@ export default function ConsultationPage() {
                 </svg>
                 <div className="text-sm sm:text-base text-gray-700 dark:text-gray-300">
                   <p className="font-semibold mb-1 text-gray-900 dark:text-white">
-                    What to expect after payment:
+                    What to expect after booking:
                   </p>
                   <p>
-                    After completing payment, you&apos;ll be redirected to our calendar booking page. 
-                    You&apos;ll need to enter your payment reference to schedule your consultation meeting.
+                    After completing form, you&apos;ll be redirected to our calendar booking page, where you can schedule a call with a member of the !Not Tech team. 
+                    
                   </p>
                 </div>
               </div>

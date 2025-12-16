@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { PROJECT_TYPES, BUDGET_RANGES, TIMELINES } from '@/app/constants/consultation';
 import { buildPagaCheckoutUrl } from '@/app/utils/pagaCheckout';
+import { useRouter } from 'next/navigation';
 
 interface FormData {
   name: string;
@@ -30,6 +31,7 @@ interface FormErrors {
 const MAX_DESCRIPTION_LENGTH = 1000;
 
 const ConsultationForm = () => {
+  const router = useRouter();
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -137,15 +139,19 @@ const ConsultationForm = () => {
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to submit consultation details');
-      }
+      // if (!response.ok) {
+      //   throw new Error('Failed to submit consultation details');
+      // }
 
       // Build Paga checkout URL with user email and phone
       const checkoutUrl = buildPagaCheckoutUrl(formData.email, formData.phone);
       
       // Redirect to Paga checkout
-      window.location.href = checkoutUrl;
+      // window.location.href = checkoutUrl;
+
+      //open new tab with consultation booking
+      window.open("https://calendar.app.google/TKiFXRioy5j8wt1M8")
+      router.push("/")
     } catch (error) {
       console.error('Error submitting consultation form:', error);
       setStatus('error');
@@ -429,7 +435,7 @@ const ConsultationForm = () => {
               Processing...
             </>
           ) : (
-            'Proceed to Payment'
+            'Proceed to Book Call'
           )}
         </span>
       </motion.button>
